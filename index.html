@@ -55,14 +55,38 @@
 <body>
     <div id="map"></div>
     
-    <div class="map-controls">
+    <!-- <div class="map-controls">
         <h4 style="margin: 0 0 10px 0;">Map Layers</h4>
         <button class="layer-button active" onclick="switchLayer('satelliteA')">Satellite ArcGIS</button>
         <button class="layer-button" onclick="switchLayer('satelliteG')">Satellite Google</button>
         <button class="layer-button" onclick="switchLayer('hybrid')">Hybrid</button>
         <button class="layer-button" onclick="switchLayer('terrain')">Terrain</button>
         <button class="layer-button" onclick="switchLayer('street')">Street Map</button>
+    </div> -->
+
+    <div class="map-controls">
+        <h4 onclick="toggleLayers()" style="margin: 0 0 10px 0; cursor: pointer; user-select: none;">
+        Map Layers <span id="toggle-icon">▼</span>
+        </h4>
+        <div id="layer-buttons">
+            <button class="layer-button active" onclick="switchLayer('satelliteA')">Satellite ArcGIS</button>
+            <button class="layer-button" onclick="switchLayer('satelliteG')">Satellite Google</button>
+            <button class="layer-button" onclick="switchLayer('hybrid')">Hybrid</button>
+            <button class="layer-button" onclick="switchLayer('terrain')">Terrain</button>
+            <button class="layer-button" onclick="switchLayer('street')">Street Map</button>
+        </div>
     </div>
+
+    <script>
+    function toggleLayers() {
+        const container = document.getElementById('layer-buttons');
+        const icon = document.getElementById('toggle-icon');
+        const isHidden = container.style.display === 'none';
+
+        container.style.display = isHidden ? 'block' : 'none';
+        icon.textContent = isHidden ? '▼' : '▶';
+    }
+    </script>
 
     <!-- Leaflet JavaScript -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
